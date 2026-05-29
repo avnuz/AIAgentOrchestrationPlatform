@@ -1,0 +1,1 @@
+LangGraph was chosen for its explicit state management, native async execution, built-in persistence via checkpointers, and first-class support for multi-agent topologies using Command(goto=...) handoffs 
