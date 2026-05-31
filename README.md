@@ -1,5 +1,9 @@
 I have used Langchain for LLM Integration 
 Instructions:
+
+username: avani@example.com
+password: Password@123
+
 step 1: Pull by code using git pull 
 step 2: create an venv for backend named venv_Backend and also for frontend named venv_Frontend(inside Frontend/Frontend)
 step 3: activate venv_frontend using Frontend\Frontend\venv_frontend\Scripts\activate in one terminal. Also activate venv_backend using command: Backend\venv_Backend\Scripts\activate in different terminal
