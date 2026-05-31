@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 from sqlalchemy import select
+from fastapi import HTTPException
 
 from app.db import SessionLocal
 from app.models.agent import Agent
@@ -7,7 +8,7 @@ from app.models.agent import Agent
 
 router = APIRouter(prefix="/agents")
 
-@router.post("/")
+@router.post("")
 async def create_agent(payload: dict):
 
     async with SessionLocal() as session:
@@ -27,7 +28,7 @@ async def create_agent(payload: dict):
             "message": "Agent created"
         }
     
-@router.get("/")
+@router.get("")
 async def get_agents():
 
     async with SessionLocal() as session:
@@ -39,3 +40,20 @@ async def get_agents():
         agents = result.scalars().all()
 
         return agents
+    
+
+
+@router.get("/{id}")
+async def get_agent_by_id(id: int):
+
+    async with SessionLocal() as session:
+
+        agent = await session.get(Agent, id)
+
+        if not agent:
+            raise HTTPException(
+                status_code=404,
+                detail="Agent not found"
+            )
+
+        return agent
